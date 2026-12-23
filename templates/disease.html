@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Detection</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Crop Disease Detection</h1>
+    <p>AI Based Plant Disease Identification</p>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h2>Upload Your Crop Leaf Image</h2>
+        <p>Select a clear image of an affected crop leaf.</p>
+
+        <br>
+
+        <form id="uploadForm" method="POST"
+              action="/disease" enctype="multipart/form-data">
+
+            <input type="file"
+                   name="crop_image"
+                   id="leafImage"
+                   accept="image/*"
+                   required>
+
+            <br><br>
+
+            <img id="preview"
+                 style="display:none; max-width:300px; border-radius:10px;">
+
+            <br><br>
+
+            <button type="submit">Analyze Image</button>
+        </form>
+
+        <p id="message"></p>
+
+        {% if uploaded_image %}
+            <h3>Uploaded Image</h3>
+            <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}"
+                 style="max-width:300px; border-radius:10px;">
+        {% endif %}
+
+        {% if prediction %}
+            <h2>AI Prediction Result</h2>
+            <h3>{{ prediction }}</h3>
+            <p>Confidence: {{ confidence }}%</p>
+            <p>{{ advice }}</p>
+        {% endif %}
+
+        {% if result %}
+            <p>{{ result }}</p>
+        {% endif %}
+
+    </section>
+
+    <br>
+
+    <a href="/">← Back to Dashboard</a>
+
+</div>
+
+<script>
+const input = document.getElementById("leafImage");
+const preview = document.getElementById("preview");
+
+input.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>

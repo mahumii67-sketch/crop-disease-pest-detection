@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Pest Detection</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🐛 Crop Pest Detection</h1>
+    <p>Early Detection of Crop Pest Infestations</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/disease">Disease Detection</a>
+    <a href="/pest">Pest Detection</a>
+    <a href="/history">History</a>
+</nav>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Upload Crop Image</h2>
+
+        <p>Select a clear image showing the affected crop
+        or visible pests.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p style="color:red;">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/pest"
+              enctype="multipart/form-data">
+
+            <input type="file"
+                   name="crop_image"
+                   id="cropImage"
+                   accept=".jpg,.jpeg,.png,.webp"
+                   required>
+
+            <br><br>
+
+            <img id="preview"
+                 style="display:none; max-width:300px; border-radius:10px;">
+
+            <br><br>
+
+            <button type="submit">
+                Analyze Image
+            </button>
+
+        </form>
+
+        {% if uploaded_image %}
+
+            <h3>Uploaded Image</h3>
+
+            <img
+                src="{{ url_for('static', filename='uploads/' + uploaded_image) }}"
+                alt="Uploaded crop image"
+                style="max-width:300px; margin:20px;">
+
+        {% endif %}
+
+        {% if prediction %}
+            <h3>AI Prediction Result</h3>
+            <p>{{ prediction }}</p>
+            <p>Confidence: {{ confidence }}%</p>
+            <p>{{ advice }}</p>
+        {% endif %}
+
+        {% if result %}
+            <p>{{ result }}</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Smart Agriculture System</p>
+</footer>
+
+<script>
+const input = document.getElementById("cropImage");
+const preview = document.getElementById("preview");
+
+input.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>

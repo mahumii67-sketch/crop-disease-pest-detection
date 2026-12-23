@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>📊 Detection History</h1>
+    <p>Previous Crop Disease and Pest Uploads</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/disease">Disease Detection</a>
+    <a href="/pest">Pest Detection</a>
+    <a href="/management">Management</a>
+    <a href="/history">History</a>
+</nav>
+
+<div class="container">
+    <div class="welcome">
+        <h2>Previous Detection Records</h2>
+
+        {% if records %}
+        <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+            <tr style="background:#176b3a; color:white;">
+                <th style="padding:12px;">ID</th>
+                <th style="padding:12px;">Image</th>
+                <th style="padding:12px;">Detection Type</th>
+                <th style="padding:12px;">Result</th>
+                <th style="padding:12px;">Date</th>
+            </tr>
+
+            {% for record in records %}
+            <tr style="text-align:center; border-bottom:1px solid #ddd;">
+                <td style="padding:12px;">{{ record.id }}</td>
+                <td style="padding:12px;">
+                    <img src="{{ url_for('static', filename='uploads/' + record.image_name) }}"
+                         width="80" alt="Crop image">
+                </td>
+                <td style="padding:12px;">{{ record.detection_type }}</td>
+                <td style="padding:12px;">{{ record.result }}</td>
+                <td style="padding:12px;">{{ record.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% else %}
+        <p>No detection records available yet.</p>
+        {% endif %}
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Smart Agriculture System</p>
+</footer>
+
+</body>
+</html>

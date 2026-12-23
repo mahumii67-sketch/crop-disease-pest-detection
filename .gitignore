@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.idea/
+static/uploads/*
+!static/uploads/.gitkeep
+database/*.db

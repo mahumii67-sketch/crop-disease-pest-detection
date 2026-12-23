@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Agriculture System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>🌱 Smart Agriculture System</h1>
+
+        <p>
+            Early Detection and Management of Crop Diseases
+            and Pest Infestations
+        </p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="/">Home</a>
+        <a href="/disease">Disease Detection</a>
+        <a href="/pest">Pest Detection</a>
+        <a href="/management">Crop Management</a>
+        <a href="/history">Detection History</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <h2>Welcome to Smart Agriculture Dashboard!</h2>
+
+            <br>
+
+            <p>
+                Protect your crops using Artificial Intelligence.
+                Detect crop diseases and pest infestations early
+                and get useful prevention and management information.
+            </p>
+
+        </section>
+
+        <!-- DASHBOARD CARDS -->
+        <section class="cards">
+
+            <!-- DISEASE DETECTION -->
+            <div class="card" id="disease">
+
+                <h3>🌿 Disease Detection</h3>
+
+                <p>
+                    Identify crop diseases by uploading
+                    affected leaf images.
+                </p>
+
+                <button onclick="window.location.href='/disease'">
+                    Detect Disease
+                </button>
+
+            </div>
+
+            <!-- PEST DETECTION -->
+            <div class="card" id="pest">
+
+                <h3>🐛 Pest Detection</h3>
+
+                <p>
+                    Upload crop images to check for
+                    possible pest infestations.
+                </p>
+
+                <button onclick="window.location.href='/pest'">
+                    Detect Pest
+                </button>
+
+            </div>
+
+            <!-- CROP MANAGEMENT -->
+            <div class="card" id="management">
+
+                <h3>🛡️ Crop Management</h3>
+
+                <p>
+                    Learn crop protection, disease prevention
+                    and pest management methods.
+                </p>
+
+                <button onclick="window.location.href='/management'">
+                    View Solutions
+                </button>
+
+            </div>
+
+            <!-- DETECTION HISTORY -->
+            <div class="card" id="history">
+
+                <h3>📊 Detection History</h3>
+
+                <p>
+                    View previously uploaded crop images
+                    and detection records.
+                </p>
+
+                <button onclick="window.location.href='/history'">
+                    View History
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Smart Agriculture System
+            | AI-Powered Crop Protection
+        </p>
+
+    </footer>
+
+</body>
+</html>

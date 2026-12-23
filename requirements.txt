@@ -1,0 +1,5 @@
+Flask
+tensorflow==2.22.0
+numpy
+Pillow
+gunicorn
